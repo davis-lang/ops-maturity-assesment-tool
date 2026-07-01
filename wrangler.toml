@@ -1,0 +1,19 @@
+name = "assessment-kiosk"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+
+[site]
+bucket = "./public"
+
+[vars]
+ANTHROPIC_MODEL = "claude-sonnet-4-20250514"
+MONTHLY_TOKEN_CAP = "500000"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "assessment-db"
+database_id = "placeholder-replace-with-real-id"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "placeholder-replace-with-real-id"

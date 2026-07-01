@@ -1,0 +1,338 @@
+{
+  "itsm": {
+    "1": {
+      "any": [
+        {
+          "title": "Establish a basic ticketing discipline",
+          "rationale": "Without any formal process, every incident is a fire drill. Start with a single shared queue before worrying about routing or automation.",
+          "tools": ["Jira Service Management", "Linear", "GitHub Issues with templates"],
+          "is_opsfinitive_relevant": false
+        },
+        {
+          "title": "Define on-call ownership",
+          "rationale": "Incident response needs a named owner per service, even if rotation is informal at first.",
+          "tools": ["PagerDuty", "Incident.io", "Grafana OnCall (open source)"],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    },
+    "2": {
+      "any": [
+        {
+          "title": "Adopt a lightweight ticketing discipline",
+          "rationale": "You're tracking tickets but mostly manually; the next step isn't ServiceNow, it's a runbook habit.",
+          "tools": ["Jira Service Management", "Linear", "GitHub Issues with templates"],
+          "is_opsfinitive_relevant": false
+        },
+        {
+          "title": "Define on-call ownership",
+          "rationale": "Incident response improves most when someone is explicitly accountable per service.",
+          "tools": ["PagerDuty", "Incident.io", "Grafana OnCall (open source)"],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    },
+    "3": {
+      "any": [
+        {
+          "title": "Introduce runbook-driven automation for top incident categories",
+          "rationale": "Your process is defined — the next unlock is encoding the response playbooks so tier-1 can resolve without escalation.",
+          "tools": ["Rundeck (open source)", "Shoreline.io", "PagerDuty Automation Actions"],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    },
+    "4": {
+      "any": [
+        {
+          "title": "You're already strong here — maintain and iterate",
+          "rationale": "Automated routing with runbooks puts you ahead of most. Focus energy on your weaker layers.",
+          "tools": [],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    },
+    "5": {
+      "any": [
+        {
+          "title": "You're operating at the leading edge",
+          "rationale": "ML-driven prioritization with auto-remediation — keep doing what you're doing in this layer.",
+          "tools": [],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    }
+  },
+  "network_ops": {
+    "1": {
+      "any": [
+        {
+          "title": "Deploy basic uptime and health monitoring",
+          "rationale": "Finding out when something breaks is the most expensive form of monitoring. Start with synthetic checks on the critical path.",
+          "tools": ["Uptime Kuma (open source)", "Datadog Synthetics", "Grafana Cloud free tier"],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    },
+    "2": {
+      "any": [
+        {
+          "title": "Add metrics and alerting on the critical paths",
+          "rationale": "Dashboards alone are passive. Define what 'healthy' means for your top three services and alert on deviation.",
+          "tools": ["Prometheus + Grafana (open source)", "Datadog", "New Relic"],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    },
+    "3": {
+      "any": [
+        {
+          "title": "Adopt infrastructure-as-code fully",
+          "rationale": "Metrics are solid — now make the infra itself reproducible so you can reason about drift.",
+          "tools": ["Terraform / OpenTofu", "Pulumi", "Crossplane"],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    },
+    "4": {
+      "any": [
+        {
+          "title": "You're already strong here — maintain and iterate",
+          "rationale": "Topology-aware monitoring and full IaC is well ahead of most. Focus energy on your weaker layers.",
+          "tools": [],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    },
+    "5": {
+      "any": [
+        {
+          "title": "You're operating at the leading edge",
+          "rationale": "Predictive capacity and drift detection — keep doing what you're doing in this layer.",
+          "tools": [],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    }
+  },
+  "devsecops": {
+    "1": {
+      "any": [
+        {
+          "title": "Integrate basic security scanning into CI",
+          "rationale": "Bolting security on after release means every vulnerability is a surprise. Even a single SAST step in CI catches the obvious ones.",
+          "tools": ["Semgrep (open source)", "Snyk free tier", "GitHub Advanced Security"],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    },
+    "2": {
+      "any": [
+        {
+          "title": "Move security scans into the CI pipeline",
+          "rationale": "Periodic scans create a false sense of coverage. Shifting left to CI catches issues before they reach production.",
+          "tools": ["Semgrep (open source)", "Snyk", "Trivy (open source)"],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    },
+    "3": {
+      "any": [
+        {
+          "title": "Add SBOM generation and secrets scanning",
+          "rationale": "CI security checks are running — the next unlock is knowing exactly what you're shipping (SBOM) and catching leaked secrets before merge.",
+          "tools": ["Syft + Grype (open source)", "GitLeaks (open source)", "Snyk Container"],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    },
+    "4": {
+      "any": [
+        {
+          "title": "You're already strong here — maintain and iterate",
+          "rationale": "Gated builds with SBOM and secrets scanning is well ahead of most. Focus energy on your weaker layers.",
+          "tools": [],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    },
+    "5": {
+      "any": [
+        {
+          "title": "You're operating at the leading edge",
+          "rationale": "Shift-left with policy-as-code everywhere — keep doing what you're doing.",
+          "tools": [],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    }
+  },
+  "app_delivery": {
+    "1": {
+      "any": [
+        {
+          "title": "Automate your deployment pipeline",
+          "rationale": "Quarterly releases mean every deploy is high-risk. Start with a simple CI/CD pipeline that removes manual steps.",
+          "tools": ["GitHub Actions", "GitLab CI", "Dagger"],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    },
+    "2": {
+      "any": [
+        {
+          "title": "Move to weekly automated deployments",
+          "rationale": "Monthly releases with manual steps are a bottleneck. Automating the pipeline and shipping weekly reduces risk per deploy.",
+          "tools": ["GitHub Actions", "ArgoCD (open source)", "Flux (open source)"],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    },
+    "3": {
+      "any": [
+        {
+          "title": "Add canary deployments or progressive delivery",
+          "rationale": "Weekly automated deploys are solid — adding canary releases or feature flags catches problems before full rollout.",
+          "tools": ["Argo Rollouts (open source)", "Flagger (open source)", "LaunchDarkly"],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    },
+    "4": {
+      "any": [
+        {
+          "title": "You're already strong here — maintain and iterate",
+          "rationale": "Daily automated pipeline is well ahead of most. Focus energy on your weaker layers.",
+          "tools": [],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    },
+    "5": {
+      "any": [
+        {
+          "title": "You're operating at the leading edge",
+          "rationale": "On-demand continuous delivery — keep doing what you're doing in this layer.",
+          "tools": [],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    }
+  },
+  "ai_agentic": {
+    "1": {
+      "any": [
+        {
+          "title": "Start with AI-assisted observability, not autonomous action",
+          "rationale": "Don't start with agents taking action — start with AI helping humans see patterns in existing data.",
+          "tools": ["Coder AI self-assessment", "OWASP AI Maturity Assessment (AIMA)", "Grafana AI/ML features"],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    },
+    "2": {
+      "any": [
+        {
+          "title": "Pilot a governed agentic runbook on a reversible workflow",
+          "rationale": "You're exploring but haven't shipped. The right wedge is one fully-reversible workflow with a deterministic gate.",
+          "tools": ["kagent (open source) runtime", "Opsfinitive for the deterministic gate + SOPs"],
+          "is_opsfinitive_relevant": true
+        },
+        {
+          "title": "Benchmark your AI readiness formally",
+          "rationale": "Before deploying agents, understand where your data, governance, and observability actually stand.",
+          "tools": ["OWASP AI Maturity Assessment (AIMA)", "Coder AI self-assessment"],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    },
+    "3": {
+      "any": [
+        {
+          "title": "Move from copilot-assisted to scoped autonomous actions",
+          "rationale": "Human-in-the-loop copilots are a starting point — the next step is letting agents act on well-defined, reversible workflows with deterministic gates.",
+          "tools": ["kagent (open source)", "Opsfinitive for deterministic gates + SOPs"],
+          "is_opsfinitive_relevant": true
+        }
+      ]
+    },
+    "4": {
+      "any": [
+        {
+          "title": "You're already strong here — codify and scale your governance",
+          "rationale": "Scoped agents on reversible workflows is ahead of almost everyone. Codify the governance patterns so they scale across more workflows.",
+          "tools": ["Opsfinitive for SOP codification + audit trail"],
+          "is_opsfinitive_relevant": true
+        }
+      ]
+    },
+    "5": {
+      "any": [
+        {
+          "title": "You're operating at the leading edge",
+          "rationale": "Governed agentic ops with deterministic gates — this is genuinely rare. Keep doing what you're doing.",
+          "tools": [],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    }
+  },
+  "ml_observability": {
+    "1": {
+      "any": [
+        {
+          "title": "Move from grep-based debugging to structured logging",
+          "rationale": "Grepping logs after an incident is the slowest way to diagnose. Structured logs with correlation IDs are the foundation everything else builds on.",
+          "tools": ["OpenTelemetry (open source)", "Grafana Loki (open source)", "Datadog"],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    },
+    "2": {
+      "any": [
+        {
+          "title": "Define SLOs on your top three user journeys",
+          "rationale": "You have dashboards but no shared definition of 'healthy'. Start there before adding tooling.",
+          "tools": ["Grafana + Sloth (open source)", "Nobl9", "Datadog SLOs"],
+          "is_opsfinitive_relevant": false
+        },
+        {
+          "title": "Cut alert noise before buying detection",
+          "rationale": "Most of your alerts don't map to a journey that matters. Prune first, then automate.",
+          "tools": ["Grafana OnCall (open source)", "Incident.io", "PagerDuty AIOps"],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    },
+    "3": {
+      "any": [
+        {
+          "title": "Introduce distributed tracing on the critical path",
+          "rationale": "SLOs are defined — the next unlock is being able to follow a request across services to pinpoint where latency or errors originate.",
+          "tools": ["OpenTelemetry", "Grafana Tempo (open source)", "Honeycomb"],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    },
+    "4": {
+      "any": [
+        {
+          "title": "You're already strong here — maintain and iterate",
+          "rationale": "Correlated traces with tuned alerting puts you ahead of most. Focus energy on your weaker layers.",
+          "tools": [],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    },
+    "5": {
+      "any": [
+        {
+          "title": "You're operating at the leading edge",
+          "rationale": "ML anomaly detection with low noise — keep doing what you're doing in this layer.",
+          "tools": [],
+          "is_opsfinitive_relevant": false
+        }
+      ]
+    }
+  }
+}

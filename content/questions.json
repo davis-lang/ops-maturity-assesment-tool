@@ -1,0 +1,210 @@
+{
+  "version": "1.0.0",
+  "framing": [
+    {
+      "id": "vertical",
+      "layer": null,
+      "prompt": "Which best describes your domain?",
+      "options": [
+        { "id": "telecom", "label": "Telecom / carrier" },
+        { "id": "satcom", "label": "Satcom / connectivity provider" },
+        { "id": "maritime", "label": "Maritime / shipping" },
+        { "id": "fintech", "label": "Fintech / payments" },
+        { "id": "other", "label": "Something else" }
+      ]
+    },
+    {
+      "id": "team_size",
+      "layer": null,
+      "prompt": "How large is the team you run?",
+      "options": [
+        { "id": "u50", "label": "Under 50 engineers" },
+        { "id": "50_150", "label": "50–150 engineers" },
+        { "id": "150_300", "label": "150–300 engineers" },
+        { "id": "300p", "label": "300+ engineers" }
+      ]
+    },
+    {
+      "id": "driver",
+      "layer": null,
+      "prompt": "What's driving you to look at this now?",
+      "options": [
+        { "id": "outage", "label": "A recent outage or incident we never want to repeat" },
+        { "id": "scale", "label": "We're scaling faster than our operations can keep up" },
+        { "id": "cost", "label": "Tooling cost and sprawl is out of control" },
+        { "id": "ai", "label": "Pressure to adopt AI / agents responsibly" },
+        { "id": "curious", "label": "Mostly benchmarking — where do we actually stand?" }
+      ]
+    }
+  ],
+  "layers": {
+    "itsm": [
+      {
+        "id": "itsm_incident",
+        "layer": "itsm",
+        "prompt": "How do you currently handle incident management?",
+        "weight_axis": "process_maturity",
+        "options": [
+          { "id": "none", "label": "Ad-hoc, no formal process", "score": 1 },
+          { "id": "tracked", "label": "Tickets tracked but mostly manual", "score": 2 },
+          { "id": "structured", "label": "Defined process with on-call rotations", "score": 3 },
+          { "id": "automated", "label": "Automated routing with runbooks", "score": 4 },
+          { "id": "intelligent", "label": "ML-driven prioritization with auto-remediation", "score": 5 }
+        ]
+      },
+      {
+        "id": "itsm_change",
+        "layer": "itsm",
+        "prompt": "How do changes reach production?",
+        "weight_axis": "process_maturity",
+        "options": [
+          { "id": "manual", "label": "Manual, whoever has access pushes it", "score": 1 },
+          { "id": "ticketed", "label": "Change tickets, approved over chat", "score": 2 },
+          { "id": "cab", "label": "A change board reviews on a cadence", "score": 3 },
+          { "id": "policy", "label": "Policy-gated with automated checks", "score": 4 },
+          { "id": "auto", "label": "Progressive delivery with auto-rollback", "score": 5 }
+        ]
+      }
+    ],
+    "network_ops": [
+      {
+        "id": "net_visibility",
+        "layer": "network_ops",
+        "prompt": "How much visibility do you have into your network and infra?",
+        "weight_axis": "observability",
+        "options": [
+          { "id": "blind", "label": "We find out when something breaks", "score": 1 },
+          { "id": "basic", "label": "Basic uptime checks and dashboards", "score": 2 },
+          { "id": "metrics", "label": "Metrics + alerting on the critical paths", "score": 3 },
+          { "id": "topology", "label": "Topology-aware monitoring across regions", "score": 4 },
+          { "id": "predict", "label": "Predictive capacity + drift detection", "score": 5 }
+        ]
+      },
+      {
+        "id": "net_provision",
+        "layer": "network_ops",
+        "prompt": "How is infrastructure provisioned?",
+        "weight_axis": "automation",
+        "options": [
+          { "id": "console", "label": "By hand in cloud consoles", "score": 1 },
+          { "id": "scripts", "label": "Scripts and snowflake servers", "score": 2 },
+          { "id": "iac", "label": "Infrastructure-as-code, partly adopted", "score": 3 },
+          { "id": "iac_full", "label": "IaC everywhere with reviewed modules", "score": 4 },
+          { "id": "gitops", "label": "GitOps with reconciliation + policy", "score": 5 }
+        ]
+      }
+    ],
+    "devsecops": [
+      {
+        "id": "dso_pipeline",
+        "layer": "devsecops",
+        "prompt": "Where does security sit in your delivery pipeline?",
+        "weight_axis": "security_integration",
+        "options": [
+          { "id": "after", "label": "Bolted on after release, if at all", "score": 1 },
+          { "id": "scans", "label": "Periodic scans, handled separately", "score": 2 },
+          { "id": "ci", "label": "Security checks run in CI", "score": 3 },
+          { "id": "gated", "label": "Gated builds with SBOM + secrets scanning", "score": 4 },
+          { "id": "shift", "label": "Shift-left with policy-as-code everywhere", "score": 5 }
+        ]
+      },
+      {
+        "id": "dso_response",
+        "layer": "devsecops",
+        "prompt": "How fast can you respond to a disclosed vulnerability?",
+        "weight_axis": "security_response",
+        "options": [
+          { "id": "weeks", "label": "Weeks — we have to go find what's affected", "score": 1 },
+          { "id": "days", "label": "Days, with manual inventory", "score": 2 },
+          { "id": "inventory", "label": "Hours — we have an asset inventory", "score": 3 },
+          { "id": "auto", "label": "Automated detection + patch workflow", "score": 4 },
+          { "id": "continuous", "label": "Continuous, with auto-remediation", "score": 5 }
+        ]
+      }
+    ],
+    "app_delivery": [
+      {
+        "id": "app_deploy",
+        "layer": "app_delivery",
+        "prompt": "How often do you ship to production?",
+        "weight_axis": "delivery_velocity",
+        "options": [
+          { "id": "quarterly", "label": "Every few months, it's an event", "score": 1 },
+          { "id": "monthly", "label": "Monthly, with a release window", "score": 2 },
+          { "id": "weekly", "label": "Weekly, mostly automated", "score": 3 },
+          { "id": "daily", "label": "Daily, fully automated pipeline", "score": 4 },
+          { "id": "continuous", "label": "On demand, many times a day", "score": 5 }
+        ]
+      },
+      {
+        "id": "app_rollback",
+        "layer": "app_delivery",
+        "prompt": "When a deploy goes wrong, what happens?",
+        "weight_axis": "resilience",
+        "options": [
+          { "id": "scramble", "label": "We scramble and hotfix forward", "score": 1 },
+          { "id": "manual", "label": "Manual rollback, takes a while", "score": 2 },
+          { "id": "scripted", "label": "Scripted rollback we trust", "score": 3 },
+          { "id": "canary", "label": "Canary catches most of it first", "score": 4 },
+          { "id": "auto", "label": "Auto-rollback on SLO breach", "score": 5 }
+        ]
+      }
+    ],
+    "ai_agentic": [
+      {
+        "id": "agt_adoption",
+        "layer": "ai_agentic",
+        "prompt": "Where are you with AI / agents in operations?",
+        "weight_axis": "ai_maturity",
+        "options": [
+          { "id": "none", "label": "Not on the roadmap yet", "score": 1 },
+          { "id": "exploring", "label": "Exploring, nothing in production", "score": 2 },
+          { "id": "assist", "label": "Copilots assisting humans in the loop", "score": 3 },
+          { "id": "scoped", "label": "Scoped agents on reversible workflows", "score": 4 },
+          { "id": "governed", "label": "Governed agentic ops with deterministic gates", "score": 5 }
+        ]
+      },
+      {
+        "id": "agt_guardrails",
+        "layer": "ai_agentic",
+        "prompt": "If an agent could take action, how would you control blast radius?",
+        "weight_axis": "ai_governance",
+        "options": [
+          { "id": "wouldnt", "label": "We wouldn't let it act unsupervised", "score": 1 },
+          { "id": "review", "label": "A human reviews every action", "score": 2 },
+          { "id": "scopes", "label": "Limited scopes and read-only by default", "score": 3 },
+          { "id": "gates", "label": "Deterministic gates + reversibility", "score": 4 },
+          { "id": "sops", "label": "Codified SOPs with full audit + rollback", "score": 5 }
+        ]
+      }
+    ],
+    "ml_observability": [
+      {
+        "id": "obs_signal",
+        "layer": "ml_observability",
+        "prompt": "How healthy is your observability signal?",
+        "weight_axis": "signal_quality",
+        "options": [
+          { "id": "logs", "label": "Logs we grep when something's wrong", "score": 1 },
+          { "id": "dashboards", "label": "Dashboards, but a lot of alert noise", "score": 2 },
+          { "id": "slos", "label": "SLOs defined on key journeys", "score": 3 },
+          { "id": "correlate", "label": "Correlated traces + tuned alerting", "score": 4 },
+          { "id": "anomaly", "label": "ML anomaly detection with low noise", "score": 5 }
+        ]
+      },
+      {
+        "id": "obs_rca",
+        "layer": "ml_observability",
+        "prompt": "How do you get to root cause?",
+        "weight_axis": "diagnostic_capability",
+        "options": [
+          { "id": "tribal", "label": "Tribal knowledge, whoever knows the system", "score": 1 },
+          { "id": "manual", "label": "Manual correlation across tools", "score": 2 },
+          { "id": "tracing", "label": "Distributed tracing helps us follow it", "score": 3 },
+          { "id": "assisted", "label": "Assisted RCA suggests likely causes", "score": 4 },
+          { "id": "auto", "label": "Automated RCA with confidence scoring", "score": 5 }
+        ]
+      }
+    ]
+  }
+}
